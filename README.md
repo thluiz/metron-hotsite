@@ -12,14 +12,22 @@ Working rules and known pitfalls: [`AGENTS.md`](AGENTS.md).
 
 ## The site
 
-The Hybris key art full-screen, with `contain` so the poster appears whole
-at any viewport. The cream footer bar links
-[`files.hybris.world`](https://files.hybris.world) — the index of the
-series' materials, with access-code gating, hosted at
-[`thluiz/files-hybris-world`](https://github.com/thluiz/files-hybris-world).
+Plain static files in `public/`, no framework (Astro was removed on
+2026-11-26). The home is a 7-slide key-art carousel of the Metron
+Showrunners projects, with one call-to-action per slide, followed by the
+Metron Publishing shelf and a footer. Details in [`AGENTS.md`](AGENTS.md).
 
-There are no slides or keyboard navigation. That existed until July 2026;
-documentation mentioning it is stale.
+Standalone pages:
+
+- `/hybris/` — Hybris page, with `series-bible.html`.
+- `/laya-synopsis/` — Laya visual synopsis.
+- `/hotsite.zip`, `/hybris.zip`, `/laya-visual-synopsis.zip` — download
+  packages. `/hotsite/*` redirects (301) to the home.
+
+The project links point to sites in other repositories:
+[`files.hybris.world`](https://files.hybris.world)
+([`thluiz/files-hybris-world`](https://github.com/thluiz/files-hybris-world)),
+`files-laya.metronshowrunners.com` and `files-ned.metronshowrunners.com`.
 
 ## How content gets here
 
@@ -34,10 +42,12 @@ the promote one first: both touch `package-lock.json`.
 
 ```bash
 npm install
-npm run build
-npm run preview        # in one terminal
-npx playwright test    # in another — 9 tests on iPhone 12/SE/14 Pro Max
+npm run build     # public/ → dist/
+npm run preview   # serves dist/ on :4321
+npm test          # build + Playwright (starts the preview by itself)
 ```
+
+30 tests: 10 cases on iPhone 12, iPhone SE and iPhone 14 Pro Max.
 
 Tests use WebKit. If you get `Executable doesn't exist`:
 `npx playwright install webkit`.
